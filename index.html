@@ -3,12 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>ImmiGo — Portal Layanan Imigrasi Indonesia</title>
-
-  <!-- Tailwind -->
+  <title>ImmiGo — portal imigrasi digital terbaru</title>
+  <!-- Tailwind (via CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Tailwind Config -->
+  <!-- Tailwind config (extend) -->
   <script>
     tailwind.config = {
       theme: {
@@ -36,281 +34,174 @@
       }
     }
   </script>
-
-  <!-- Font -->
+  <!-- Font & Icons -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Icons -->
-  <script src="https://unpkg.com/feather-icons"></script>
-
-  <!-- Custom CSS -->
+  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    body { 
-      font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-
-    @keyframes shimmer {
-      0% { background-position: -1000px 0; }
-      100% { background-position: 1000px 0; }
-    }
-
+    body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    @keyframes fadeUp { 0% { opacity:0; transform:translateY(30px); } 100% { opacity:1; transform:translateY(0); } }
+    @keyframes fadeIn { 0% { opacity:0; } 100% { opacity:1; } }
+    @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
     .fade-up { animation: fadeUp 0.8s ease-out both; }
     .fade-in { animation: fadeIn 1s ease-out both; }
-    .float { animation: float 6s ease-in-out infinite; }
-
+    .float { animation: float 5s ease-in-out infinite; }
     .delay-1 { animation-delay: .1s; }
     .delay-2 { animation-delay: .2s; }
     .delay-3 { animation-delay: .3s; }
     .delay-4 { animation-delay: .4s; }
-
-    .shimmer {
-      background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-      background-size: 1000px 100%;
-      animation: shimmer 2s infinite linear;
-    }
-
-    .glass {
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .service-card {
-      position: relative;
-      overflow: hidden;
-      transition: all 0.3s ease;
-    }
-
-    .service-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-    }
-
-    .service-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 4px;
-      background: linear-gradient(90deg, #1D70B8, #0EA5E9);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.3s ease;
-    }
-
-    .service-card:hover::before {
-      transform: scaleX(1);
-    }
-
-    .stat-card {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-    }
-
-    .gradient-text {
-      background: linear-gradient(90deg, #0B3C5D, #1D70B8);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    /* Custom scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: #f1f1f1;
-      border-radius: 10px;
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: #1D70B8;
-      border-radius: 10px;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background: #0B3C5D;
-    }
-
-    /* Mobile menu animation */
-    .mobile-menu {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.5s ease-out;
-    }
-
-    .mobile-menu.open {
-      max-height: 300px;
-    }
+    .delay-5 { animation-delay: .5s; }
+    .glass { background: rgba(255,255,255,0.1); backdrop-filter: blur(8px); border:1px solid rgba(255,255,255,0.15); }
+    .service-card { transition: all 0.25s ease; will-change: transform; }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 30px -10px rgba(0,50,80,0.2); }
+    .gradient-text { background: linear-gradient(135deg,#0B3C5D,#1D70B8); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .stat-card { background: rgba(255,255,255,0.8); backdrop-filter: blur(4px); border:1px solid rgba(255,255,255,0.5); }
+    .mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; }
+    .mobile-menu.open { max-height: 380px; }
+    .abstract-shape { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.15; }
+    button, a { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    i { display: inline-block; }
   </style>
 </head>
+<body class="bg-soft text-gray-800 antialiased">
 
-<body class="bg-soft text-gray-800">
-
-<!-- HEADER -->
+<!-- HEADER (fully responsive) -->
 <header class="bg-white shadow-soft sticky top-0 z-50">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
-    <div class="flex items-center gap-3">
-      <div class="w-12 h-12 bg-gradient-subtle text-white flex items-center justify-center rounded-xl font-bold shadow-medium">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
-        </svg>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
+    <!-- Logo + brand -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-subtle text-white flex items-center justify-center rounded-xl shadow-medium shrink-0">
+        <i data-lucide="globe" class="w-5 h-5 sm:w-6 sm:h-6"></i>
       </div>
-      <div>
-        <span class="font-bold text-xl bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">ImmiGo</span>
-        <p class="text-xs text-gray-500">Portal Layanan Imigrasi Digital</p>
+      <div class="leading-tight">
+        <span class="font-extrabold text-lg sm:text-xl bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent block">ImmiGo</span>
+        <p class="text-[10px] sm:text-xs text-gray-500 -mt-0.5">Portal Layanan Imigrasi Digital</p>
       </div>
     </div>
 
-    <!-- Desktop Navigation -->
-    <nav class="hidden lg:flex gap-8 text-sm font-medium text-gray-600">
-      <a href="#" class="hover:text-primary transition-colors relative group">
-        Layanan
-        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"></span>
-      </a>
-      <a href="#" class="hover:text-primary transition-colors relative group">
-        Informasi
-        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"></span>
-      </a>
-      <a href="#" class="hover:text-primary transition-colors relative group">
-        Kantor Imigrasi
-        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"></span>
-      </a>
-      <a href="#" class="hover:text-primary transition-colors relative group">
-        Status Permohonan
-        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"></span>
-      </a>
-      <a href="#" class="hover:text-primary transition-colors relative group">
-        Bantuan
-        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"></span>
-      </a>
+    <!-- Desktop navigation -->
+    <nav class="hidden lg:flex gap-6 xl:gap-8 text-sm font-medium text-gray-600">
+      <a href="#" class="hover:text-primary transition-colors relative group">Layanan<span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all"></span></a>
+      <a href="#" class="hover:text-primary transition-colors relative group">Informasi<span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all"></span></a>
+      <a href="#" class="hover:text-primary transition-colors relative group">Kantor Imigrasi<span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all"></span></a>
+      <a href="#" class="hover:text-primary transition-colors relative group">Status<span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all"></span></a>
+      <a href="#" class="hover:text-primary transition-colors relative group">Bantuan<span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all"></span></a>
     </nav>
 
-    <div class="flex items-center gap-4">
-      <button class="bg-gradient-to-r from-secondary to-accent text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:shadow-medium transition-all hover:opacity-95">
+    <div class="flex items-center gap-2 sm:gap-4">
+      <button class="bg-gradient-to-r from-secondary to-accent text-white px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-medium shadow-md hover:shadow-lg transition whitespace-nowrap">
         Masuk / Daftar
       </button>
-      
-      <!-- Mobile menu button -->
-      <button id="mobile-menu-button" class="lg:hidden text-gray-700">
-        <i data-feather="menu" class="w-6 h-6"></i>
+      <button id="mobile-menu-button" class="lg:hidden text-gray-700 p-1">
+        <i data-lucide="menu" class="w-6 h-6"></i>
       </button>
     </div>
   </div>
 
-  <!-- Mobile Menu -->
-  <div id="mobile-menu" class="mobile-menu lg:hidden bg-white border-t">
-    <div class="flex flex-col p-4 space-y-4">
-      <a href="#" class="hover:text-primary font-medium py-2 border-b border-gray-100">Layanan</a>
-      <a href="#" class="hover:text-primary font-medium py-2 border-b border-gray-100">Informasi</a>
-      <a href="#" class="hover:text-primary font-medium py-2 border-b border-gray-100">Kantor Imigrasi</a>
-      <a href="#" class="hover:text-primary font-medium py-2 border-b border-gray-100">Status Permohonan</a>
-      <a href="#" class="hover:text-primary font-medium py-2">Bantuan</a>
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="mobile-menu lg:hidden bg-white border-t border-gray-100">
+    <div class="flex flex-col p-4 space-y-3 text-base">
+      <a href="#" class="py-2 border-b border-gray-100 font-medium">Layanan</a>
+      <a href="#" class="py-2 border-b border-gray-100 font-medium">Informasi</a>
+      <a href="#" class="py-2 border-b border-gray-100 font-medium">Kantor Imigrasi</a>
+      <a href="#" class="py-2 border-b border-gray-100 font-medium">Status Permohonan</a>
+      <a href="#" class="py-2 font-medium">Bantuan</a>
     </div>
   </div>
 </header>
 
-<!-- HERO -->
+<!-- HERO SECTION (Paspor icon changed to file-text/paper icon) -->
 <section class="relative overflow-hidden bg-gradient-subtle text-white">
-  <!-- Background decorative elements -->
-  <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-10">
-    <div class="absolute top-1/4 left-10 w-72 h-72 rounded-full bg-accent blur-3xl"></div>
-    <div class="absolute bottom-1/4 right-10 w-96 h-96 rounded-full bg-secondary blur-3xl"></div>
-  </div>
+  <div class="abstract-shape w-64 h-64 sm:w-96 sm:h-96 bg-accent -top-20 -right-20"></div>
+  <div class="abstract-shape w-60 h-60 sm:w-80 sm:h-80 bg-secondary bottom-0 left-0"></div>
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-24 md:py-32 grid md:grid-cols-2 gap-12 items-center relative z-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 md:py-24 grid md:grid-cols-2 gap-8 lg:gap-12 items-center relative z-10">
+    <!-- left col -->
     <div class="fade-up">
-      <div class="inline-flex items-center gap-2 bg-white/10 glass rounded-full px-4 py-2 mb-6 text-sm">
-        <i data-feather="shield" class="w-4 h-4"></i>
+      <div class="inline-flex items-center gap-2 bg-white/10 glass rounded-full px-3 py-1.5 sm:px-4 sm:py-2 mb-4 sm:mb-6 text-xs sm:text-sm">
+        <i data-lucide="shield" class="w-3 h-3 sm:w-4 sm:h-4"></i>
         <span>Portal Resmi Ditjen Imigrasi RI</span>
       </div>
-      
-      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+      <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4">
         Layanan Imigrasi 
         <span class="block text-accent">Digital Terpadu</span>
       </h1>
-      
-      <p class="text-lg md:text-xl opacity-90 mb-10 max-w-xl leading-relaxed">
-        Akses semua layanan keimigrasian Indonesia secara online. Cepat, aman, dan terpercaya.
+      <p class="text-base sm:text-lg md:text-xl opacity-90 mb-8 max-w-xl leading-relaxed">
+        Semua layanan keimigrasian Indonesia dalam satu platform digital yang aman, cepat, dan terpercaya.
       </p>
 
-      <!-- Quick Stats -->
-      <div class="flex flex-wrap gap-6 mb-10">
-        <div class="stat-card rounded-xl p-4 min-w-[140px]">
-          <div class="text-2xl font-bold text-primary">500K+</div>
-          <div class="text-sm text-gray-600">Pengguna Aktif</div>
-        </div>
-        <div class="stat-card rounded-xl p-4 min-w-[140px]">
-          <div class="text-2xl font-bold text-primary">24/7</div>
-          <div class="text-sm text-gray-600">Layanan Online</div>
+      <!-- Formulir Card -->
+      <div class="mb-8 fade-up delay-1">
+        <div class="bg-white/10 glass rounded-2xl p-4 sm:p-6 border border-white/20">
+          <div class="flex items-center gap-3 sm:gap-4 mb-3 sm:mb-4">
+            <div class="bg-white p-2 sm:p-3 rounded-xl shrink-0">
+              <i data-lucide="file-text" class="w-5 h-5 sm:w-6 sm:h-6 text-accent"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm sm:text-base">Isi Formulir Online</h3>
+              <p class="text-xs sm:text-sm opacity-90">Sistem All Indonesia — sekali isi untuk semua layanan</p>
+            </div>
+          </div>
+          <button id="fillFormBtn" class="w-full bg-white text-primary font-semibold py-3 rounded-xl hover:bg-gray-100 transition flex items-center justify-center gap-2 group text-sm sm:text-base">
+            <i data-lucide="edit-3" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+            <span>Isi Formulir Sekarang</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 sm:w-5 sm:h-5 transform group-hover:translate-x-1 transition"></i>
+          </button>
         </div>
       </div>
 
-      <!-- Search -->
-      <div class="relative max-w-xl">
-        <input
-          type="text"
-          placeholder="Cari layanan: Paspor, Visa, ITAS, ITAP, Perpanjangan…"
-          class="w-full py-4 px-5 rounded-xl text-gray-900 shadow-strong focus:ring-2 focus:ring-accent outline-none pr-12"
-        />
-        <button class="absolute right-3 top-1/2 -translate-y-1/2 bg-accent text-white p-2.5 rounded-lg hover:bg-secondary transition-colors">
-          <i data-feather="search" class="w-5 h-5"></i>
-        </button>
+      <!-- quick stats -->
+      <div class="flex flex-wrap gap-3 sm:gap-4 fade-up delay-2">
+        <div class="stat-card rounded-xl p-3 sm:p-4 flex-1 min-w-[100px] text-center sm:text-left">
+          <div class="text-lg sm:text-2xl font-bold text-primary">750K+</div>
+          <div class="text-xs sm:text-sm text-gray-600">Pengguna</div>
+        </div>
+        <div class="stat-card rounded-xl p-3 sm:p-4 flex-1 min-w-[100px] text-center sm:text-left">
+          <div class="text-lg sm:text-2xl font-bold text-primary">99.8%</div>
+          <div class="text-xs sm:text-sm text-gray-600">Kepuasan</div>
+        </div>
+        <div class="stat-card rounded-xl p-3 sm:p-4 flex-1 min-w-[100px] text-center sm:text-left">
+          <div class="text-lg sm:text-2xl font-bold text-primary">24/7</div>
+          <div class="text-xs sm:text-sm text-gray-600">Layanan</div>
+        </div>
       </div>
     </div>
 
-    <div class="fade-in delay-2 relative">
-      <div class="relative">
-        <!-- Main Hero Image -->
-        <div class="bg-gradient-to-br from-white/10 to-white/5 glass rounded-3xl p-2 shadow-strong">
-          <img
-            src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
-            alt="Ilustrasi Imigrasi Modern"
-            class="rounded-2xl w-full h-auto object-cover"
-          />
-        </div>
-        
-        <!-- Floating elements -->
-        <div class="absolute -top-6 -left-6 bg-white p-4 rounded-2xl shadow-strong fade-up delay-3">
-          <div class="flex items-center gap-3">
-            <div class="bg-green-100 p-2 rounded-lg">
-              <i data-feather="check-circle" class="w-6 h-6 text-success"></i>
+    <!-- right col - Paspor icon changed to file-text (paper icon) -->
+    <div class="fade-in delay-3 relative mt-8 md:mt-0">
+      <div class="relative mx-auto max-w-md">
+        <div class="bg-gradient-to-br from-white/10 to-white/5 glass rounded-3xl p-6 shadow-strong">
+          <div class="grid grid-cols-2 gap-3 sm:gap-4">
+            <!-- Paspor card now uses file-text (paper icon) -->
+            <div class="bg-white/20 rounded-xl p-4 sm:p-6 flex flex-col items-center">
+              <i data-lucide="file-text" class="w-8 h-8 sm:w-12 sm:h-12 mb-2 stroke-current text-white"></i>
+              <span class="text-xs sm:text-sm font-medium text-white">Paspor</span>
             </div>
-            <div>
-              <div class="font-bold text-gray-800">Proses Cepat</div>
-              <div class="text-xs text-gray-500">Estimasi 3-7 hari</div>
+            <div class="bg-white/20 rounded-xl p-4 sm:p-6 flex flex-col items-center">
+              <i data-lucide="plane" class="w-8 h-8 sm:w-12 sm:h-12 mb-2 stroke-current text-white"></i>
+              <span class="text-xs sm:text-sm font-medium text-white">Visa</span>
+            </div>
+            <div class="bg-white/20 rounded-xl p-4 sm:p-6 flex flex-col items-center">
+              <i data-lucide="home" class="w-8 h-8 sm:w-12 sm:h-12 mb-2 stroke-current text-white"></i>
+              <span class="text-xs sm:text-sm font-medium text-white">Izin Tinggal</span>
+            </div>
+            <div class="bg-white/20 rounded-xl p-4 sm:p-6 flex flex-col items-center">
+              <i data-lucide="shield-check" class="w-8 h-8 sm:w-12 sm:h-12 mb-2 stroke-current text-white"></i>
+              <span class="text-xs sm:text-sm font-medium text-white">Keamanan</span>
             </div>
           </div>
         </div>
-        
-        <div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-2xl shadow-strong fade-up delay-4">
-          <div class="flex items-center gap-3">
-            <div class="bg-blue-100 p-2 rounded-lg">
-              <i data-feather="shield" class="w-6 h-6 text-secondary"></i>
-            </div>
-            <div>
-              <div class="font-bold text-gray-800">Data Aman</div>
-              <div class="text-xs text-gray-500">Terverifikasi SSL</div>
-            </div>
+
+        <!-- floating badges (visible on larger screens) -->
+        <div class="hidden sm:block absolute -top-4 -right-4 bg-white p-3 sm:p-4 rounded-2xl shadow-strong fade-up delay-4">
+          <div class="flex items-center gap-2">
+            <div class="bg-green-100 p-2 rounded-lg"><i data-lucide="zap" class="w-4 h-4 sm:w-5 sm:h-5 text-success"></i></div>
+            <div><span class="font-bold text-gray-800 text-sm sm:text-base">3-7 Hari</span><p class="text-xs text-gray-500">proses cepat</p></div>
+          </div>
+        </div>
+        <div class="hidden sm:block absolute -bottom-4 -left-4 bg-white p-3 sm:p-4 rounded-2xl shadow-strong fade-up delay-5">
+          <div class="flex items-center gap-2">
+            <div class="bg-blue-100 p-2 rounded-lg"><i data-lucide="lock" class="w-4 h-4 sm:w-5 sm:h-5 text-secondary"></i></div>
+            <div><span class="font-bold text-gray-800 text-sm sm:text-base">Data aman</span><p class="text-xs text-gray-500">enkripsi SSL</p></div>
           </div>
         </div>
       </div>
@@ -318,265 +209,108 @@
   </div>
 </section>
 
-<!-- SERVICES -->
-<section class="max-w-7xl mx-auto px-4 sm:px-6 py-24">
-  <div class="text-center mb-16 fade-up">
-    <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">Layanan Utama</h2>
-    <p class="text-gray-600 max-w-2xl mx-auto">Akses semua layanan keimigrasian dari mana saja dengan proses yang lebih mudah dan transparan</p>
+<!-- LAYANAN CEPAT -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+  <div class="text-center mb-12 fade-up">
+    <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 gradient-text">Layanan Cepat</h2>
+    <p class="text-gray-600 max-w-2xl mx-auto px-2 text-sm sm:text-base">Akses layanan keimigrasian favorit Anda dengan sekali klik</p>
   </div>
 
-  <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-    
-    <!-- CARD 1 -->
-    <div class="service-card bg-gradient-card rounded-2xl p-6 border border-gray-100 shadow-soft fade-up delay-1">
-      <div class="flex flex-col h-full">
-        <div class="flex items-center gap-4 mb-5">
-          <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-3.5 rounded-xl text-secondary">
-            <i data-feather="file-text" class="w-6 h-6"></i>
-          </div>
-          <h3 class="font-bold text-lg">Paspor Baru</h3>
-        </div>
-        <p class="text-gray-600 mb-6 flex-grow">
-          Pengajuan pembuatan paspor baru bagi Warga Negara Indonesia dengan proses online yang lebih cepat.
-        </p>
-        <div class="pt-4 border-t border-gray-100">
-          <a class="text-secondary font-semibold flex items-center justify-between group">
-            <span>Ajukan Sekarang</span>
-            <i data-feather="arrow-right" class="w-5 h-5 transform group-hover:translate-x-2 transition-transform"></i>
-          </a>
-        </div>
-      </div>
+  <!-- First row 6 cards -->
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 fade-up delay-1">
+    <!-- card 1 -->
+    <div class="service-card bg-white rounded-xl sm:rounded-2xl p-4 border border-gray-100 shadow-soft flex flex-col items-center text-center">
+      <div class="bg-blue-50 p-3 rounded-xl mb-3"><i data-lucide="file-plus" class="w-6 h-6 text-secondary"></i></div>
+      <h3 class="font-bold text-sm sm:text-base mb-1">Paspor Baru</h3>
+      <p class="text-xs text-gray-600 mb-3 hidden sm:block">Pengajuan paspor baru</p>
+      <button class="text-secondary text-xs sm:text-sm font-medium mt-auto">Ajukan</button>
     </div>
-
-    <!-- CARD 2 -->
-    <div class="service-card bg-gradient-card rounded-2xl p-6 border border-gray-100 shadow-soft fade-up delay-2">
-      <div class="flex flex-col h-full">
-        <div class="flex items-center gap-4 mb-5">
-          <div class="bg-gradient-to-br from-green-50 to-green-100 p-3.5 rounded-xl text-success">
-            <i data-feather="refresh-cw" class="w-6 h-6"></i>
-          </div>
-          <h3 class="font-bold text-lg">Perpanjang Paspor</h3>
-        </div>
-        <p class="text-gray-600 mb-6 flex-grow">
-          Perpanjangan masa berlaku paspor dengan sistem perjanjian online dan tracking proses real-time.
-        </p>
-        <div class="pt-4 border-t border-gray-100">
-          <a class="text-secondary font-semibold flex items-center justify-between group">
-            <span>Ajukan Sekarang</span>
-            <i data-feather="arrow-right" class="w-5 h-5 transform group-hover:translate-x-2 transition-transform"></i>
-          </a>
-        </div>
-      </div>
+    <!-- card 2 -->
+    <div class="service-card bg-white rounded-xl sm:rounded-2xl p-4 border border-gray-100 shadow-soft flex flex-col items-center text-center">
+      <div class="bg-green-50 p-3 rounded-xl mb-3"><i data-lucide="refresh-cw" class="w-6 h-6 text-success"></i></div>
+      <h3 class="font-bold text-sm sm:text-base mb-1">Perpanjang</h3>
+      <p class="text-xs text-gray-600 mb-3 hidden sm:block">Perpanjang paspor</p>
+      <button class="text-secondary text-xs sm:text-sm font-medium mt-auto">Ajukan</button>
     </div>
-
-    <!-- CARD 3 -->
-    <div class="service-card bg-gradient-card rounded-2xl p-6 border border-gray-100 shadow-soft fade-up delay-3">
-      <div class="flex flex-col h-full">
-        <div class="flex items-center gap-4 mb-5">
-          <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-3.5 rounded-xl text-purple-600">
-            <i data-feather="globe" class="w-6 h-6"></i>
-          </div>
-          <h3 class="font-bold text-lg">Visa & Izin Tinggal</h3>
-        </div>
-        <p class="text-gray-600 mb-6 flex-grow">
-          Pengajuan visa dan izin tinggal bagi Warga Negara Asing (ITAS, ITAP) dengan panduan lengkap.
-        </p>
-        <div class="pt-4 border-t border-gray-100">
-          <a class="text-secondary font-semibold flex items-center justify-between group">
-            <span>Ajukan Sekarang</span>
-            <i data-feather="arrow-right" class="w-5 h-5 transform group-hover:translate-x-2 transition-transform"></i>
-          </a>
-        </div>
-      </div>
+    <!-- card 3 -->
+    <div class="service-card bg-white rounded-xl sm:rounded-2xl p-4 border border-gray-100 shadow-soft flex flex-col items-center text-center">
+      <div class="bg-purple-50 p-3 rounded-xl mb-3"><i data-lucide="plane" class="w-6 h-6 text-purple-600"></i></div>
+      <h3 class="font-bold text-sm sm:text-base mb-1">Visa Turis</h3>
+      <p class="text-xs text-gray-600 mb-3 hidden sm:block">30 hari</p>
+      <button class="text-secondary text-xs sm:text-sm font-medium mt-auto">Ajukan</button>
     </div>
-
-    <!-- CARD 4 -->
-    <div class="service-card bg-gradient-card rounded-2xl p-6 border border-gray-100 shadow-soft fade-up delay-4">
-      <div class="flex flex-col h-full">
-        <div class="flex items-center gap-4 mb-5">
-          <div class="bg-gradient-to-br from-amber-50 to-amber-100 p-3.5 rounded-xl text-warning">
-            <i data-feather="clipboard" class="w-6 h-6"></i>
-          </div>
-          <h3 class="font-bold text-lg">Cek Status</h3>
-        </div>
-        <p class="text-gray-600 mb-6 flex-grow">
-          Lacak status permohonan layanan imigrasi Anda secara real-time dengan notifikasi progres.
-        </p>
-        <div class="pt-4 border-t border-gray-100">
-          <a class="text-secondary font-semibold flex items-center justify-between group">
-            <span>Cek Sekarang</span>
-            <i data-feather="arrow-right" class="w-5 h-5 transform group-hover:translate-x-2 transition-transform"></i>
-          </a>
-        </div>
-      </div>
+    <!-- card 4 -->
+    <div class="service-card bg-white rounded-xl sm:rounded-2xl p-4 border border-gray-100 shadow-soft flex flex-col items-center text-center">
+      <div class="bg-amber-50 p-3 rounded-xl mb-3"><i data-lucide="home" class="w-6 h-6 text-warning"></i></div>
+      <h3 class="font-bold text-sm sm:text-base mb-1">ITAS</h3>
+      <p class="text-xs text-gray-600 mb-3 hidden sm:block">Izin tinggal</p>
+      <button class="text-secondary text-xs sm:text-sm font-medium mt-auto">Daftar</button>
     </div>
-
+    <!-- card 5 -->
+    <div class="service-card bg-white rounded-xl sm:rounded-2xl p-4 border border-gray-100 shadow-soft flex flex-col items-center text-center">
+      <div class="bg-red-50 p-3 rounded-xl mb-3"><i data-lucide="briefcase" class="w-6 h-6 text-red-500"></i></div>
+      <h3 class="font-bold text-sm sm:text-base mb-1">ITAP</h3>
+      <p class="text-xs text-gray-600 mb-3 hidden sm:block">Izin tetap</p>
+      <button class="text-secondary text-xs sm:text-sm font-medium mt-auto">Ajukan</button>
+    </div>
+    <!-- card 6 -->
+    <div class="service-card bg-white rounded-xl sm:rounded-2xl p-4 border border-gray-100 shadow-soft flex flex-col items-center text-center">
+      <div class="bg-indigo-50 p-3 rounded-xl mb-3"><i data-lucide="search-check" class="w-6 h-6 text-indigo-600"></i></div>
+      <h3 class="font-bold text-sm sm:text-base mb-1">Cek Status</h3>
+      <p class="text-xs text-gray-600 mb-3 hidden sm:block">Lacak</p>
+      <button class="text-secondary text-xs sm:text-sm font-medium mt-auto">Lacak</button>
+    </div>
   </div>
 
-  <!-- View All Services Button -->
-  <div class="text-center mt-12 fade-up">
-    <button class="bg-white border border-gray-200 text-gray-700 px-6 py-3 rounded-xl font-medium hover:bg-gray-50 hover:shadow-soft transition-all inline-flex items-center gap-2">
-      <span>Lihat Semua Layanan</span>
-      <i data-feather="chevron-down" class="w-5 h-5"></i>
-    </button>
+  <!-- second row (4 larger cards) -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8 fade-up delay-2">
+    <div class="service-card bg-white rounded-2xl p-5 border border-gray-100 shadow-soft">
+      <div class="flex items-center gap-3 mb-4"><div class="bg-blue-50 p-3 rounded-xl"><i data-lucide="users" class="w-5 h-5 text-secondary"></i></div><h3 class="font-bold">Visa Kelompok</h3></div>
+      <p class="text-gray-600 text-sm mb-4">Pengajuan visa rombongan proses sederhana.</p>
+      <div class="pt-3 border-t border-gray-100 flex justify-between items-center"><span class="text-secondary font-medium text-sm">Ajukan</span><i data-lucide="arrow-right" class="w-4 h-4 text-secondary"></i></div>
+    </div>
+    <div class="service-card bg-white rounded-2xl p-5 border border-gray-100 shadow-soft">
+      <div class="flex items-center gap-3 mb-4"><div class="bg-green-50 p-3 rounded-xl"><i data-lucide="clock" class="w-5 h-5 text-success"></i></div><h3 class="font-bold">Visa Darurat</h3></div>
+      <p class="text-gray-600 text-sm mb-4">Proses 24 jam untuk keadaan darurat.</p>
+      <div class="pt-3 border-t border-gray-100 flex justify-between items-center"><span class="text-secondary font-medium text-sm">Layanan darurat</span><i data-lucide="arrow-right" class="w-4 h-4 text-secondary"></i></div>
+    </div>
+    <div class="service-card bg-white rounded-2xl p-5 border border-gray-100 shadow-soft">
+      <div class="flex items-center gap-3 mb-4"><div class="bg-purple-50 p-3 rounded-xl"><i data-lucide="graduation-cap" class="w-5 h-5 text-purple-600"></i></div><h3 class="font-bold">Visa Pelajar</h3></div>
+      <p class="text-gray-600 text-sm mb-4">Studi & penelitian internasional.</p>
+      <div class="pt-3 border-t border-gray-100 flex justify-between items-center"><span class="text-secondary font-medium text-sm">Daftar studi</span><i data-lucide="arrow-right" class="w-4 h-4 text-secondary"></i></div>
+    </div>
+    <div class="service-card bg-white rounded-2xl p-5 border border-gray-100 shadow-soft">
+      <div class="flex items-center gap-3 mb-4"><div class="bg-amber-50 p-3 rounded-xl"><i data-lucide="dollar-sign" class="w-5 h-5 text-warning"></i></div><h3 class="font-bold">Cek Biaya</h3></div>
+      <p class="text-gray-600 text-sm mb-4">Kalkulator biaya resmi semua layanan.</p>
+      <div class="pt-3 border-t border-gray-100 flex justify-between items-center"><span class="text-secondary font-medium text-sm">Hitung biaya</span><i data-lucide="arrow-right" class="w-4 h-4 text-secondary"></i></div>
+    </div>
   </div>
 </section>
 
-<!-- INFO & STATS SECTION -->
-<section class="bg-gradient-to-b from-white to-soft py-24">
+<!-- ABSTRACT MODERN SECTION -->
+<section class="relative overflow-hidden bg-gradient-to-br from-primary/5 to-secondary/5 py-16 md:py-24">
   <div class="max-w-7xl mx-auto px-4 sm:px-6">
-    <div class="grid lg:grid-cols-3 gap-12">
-      
-      <!-- Info Panel -->
-      <div class="lg:col-span-2">
-        <h2 class="text-3xl font-bold mb-10 gradient-text fade-up">Informasi Penting</h2>
-        
-        <div class="grid md:grid-cols-2 gap-6 fade-up delay-1">
-          <div class="bg-white p-6 rounded-2xl shadow-soft hover:shadow-medium transition-shadow">
-            <div class="flex items-start gap-4">
-              <div class="bg-yellow-50 p-3 rounded-xl">
-                <i data-feather="alert-circle" class="w-6 h-6 text-warning"></i>
-              </div>
-              <div>
-                <h4 class="font-bold mb-2 text-lg">Persyaratan Resmi</h4>
-                <p class="text-gray-600 mb-4">
-                  Informasi dokumen sesuai regulasi terbaru dari Ditjen Imigrasi RI.
-                </p>
-                <a href="#" class="text-secondary font-medium text-sm flex items-center gap-1">
-                  Lihat persyaratan <i data-feather="arrow-right" class="w-4 h-4"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white p-6 rounded-2xl shadow-soft hover:shadow-medium transition-shadow">
-            <div class="flex items-start gap-4">
-              <div class="bg-red-50 p-3 rounded-xl">
-                <i data-feather="map-pin" class="w-6 h-6 text-red-500"></i>
-              </div>
-              <div>
-                <h4 class="font-bold mb-2 text-lg">Kantor Imigrasi</h4>
-                <p class="text-gray-600 mb-4">
-                  Temukan lokasi kantor imigrasi terdekat dengan jam operasional lengkap.
-                </p>
-                <a href="#" class="text-secondary font-medium text-sm flex items-center gap-1">
-                  Cari kantor <i data-feather="arrow-right" class="w-4 h-4"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white p-6 rounded-2xl shadow-soft hover:shadow-medium transition-shadow">
-            <div class="flex items-start gap-4">
-              <div class="bg-green-50 p-3 rounded-xl">
-                <i data-feather="shield" class="w-6 h-6 text-success"></i>
-              </div>
-              <div>
-                <h4 class="font-bold mb-2 text-lg">Aman & Terverifikasi</h4>
-                <p class="text-gray-600 mb-4">
-                  Sistem mengikuti standar keamanan pemerintah dengan enkripsi tingkat tinggi.
-                </p>
-                <a href="#" class="text-secondary font-medium text-sm flex items-center gap-1">
-                  Keamanan data <i data-feather="arrow-right" class="w-4 h-4"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white p-6 rounded-2xl shadow-soft hover:shadow-medium transition-shadow">
-            <div class="flex items-start gap-4">
-              <div class="bg-blue-50 p-3 rounded-xl">
-                <i data-feather="help-circle" class="w-6 h-6 text-accent"></i>
-              </div>
-              <div>
-                <h4 class="font-bold mb-2 text-lg">Pusat Bantuan</h4>
-                <p class="text-gray-600 mb-4">
-                  Dapatkan panduan lengkap dan bantuan langsung dari petugas imigrasi.
-                </p>
-                <a href="#" class="text-secondary font-medium text-sm flex items-center gap-1">
-                  Hubungi kami <i data-feather="arrow-right" class="w-4 h-4"></i>
-                </a>
-              </div>
-            </div>
-          </div>
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="fade-up">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 gradient-text">Teknologi Modern untuk Layanan Lebih Baik</h2>
+        <p class="text-gray-600 mb-6 text-sm sm:text-base">ImmiGo menggunakan teknologi terkini untuk pengalaman lebih cepat, aman, dan efisien.</p>
+        <div class="space-y-5">
+          <div class="flex gap-3"><div class="bg-white p-2 rounded-xl shadow shrink-0 h-fit"><i data-lucide="shield" class="w-5 h-5 text-secondary"></i></div><div><h4 class="font-bold text-sm sm:text-base">Keamanan Data Terjamin</h4><p class="text-xs sm:text-sm text-gray-600">Enkripsi end-to-end & sertifikasi tinggi.</p></div></div>
+          <div class="flex gap-3"><div class="bg-white p-2 rounded-xl shadow shrink-0"><i data-lucide="zap" class="w-5 h-5 text-success"></i></div><div><h4 class="font-bold text-sm sm:text-base">Proses Lebih Cepat</h4><p class="text-xs sm:text-sm text-gray-600">Pengurangan waktu hingga 70%.</p></div></div>
+          <div class="flex gap-3"><div class="bg-white p-2 rounded-xl shadow shrink-0"><i data-lucide="smartphone" class="w-5 h-5 text-accent"></i></div><div><h4 class="font-bold text-sm sm:text-base">Akses Mobile Friendly</h4><p class="text-xs sm:text-sm text-gray-600">Desain responsif semua perangkat.</p></div></div>
         </div>
       </div>
-
-      <!-- Stats Panel -->
-      <div class="fade-up delay-2">
-        <div class="sticky top-24">
-          <div class="bg-gradient-subtle rounded-2xl p-8 text-white">
-            <h3 class="text-2xl font-bold mb-6">Statistik Layanan</h3>
-            
-            <div class="space-y-6">
-              <div>
-                <div class="flex justify-between mb-2">
-                  <span class="font-medium">Paspor Diproses</span>
-                  <span class="font-bold">12,450</span>
-                </div>
-                <div class="h-2 bg-white/30 rounded-full overflow-hidden">
-                  <div class="h-full bg-accent rounded-full" style="width: 85%"></div>
-                </div>
-              </div>
-
-              <div>
-                <div class="flex justify-between mb-2">
-                  <span class="font-medium">Visa Diterbitkan</span>
-                  <span class="font-bold">8,920</span>
-                </div>
-                <div class="h-2 bg-white/30 rounded-full overflow-hidden">
-                  <div class="h-full bg-success rounded-full" style="width: 72%"></div>
-                </div>
-              </div>
-
-              <div>
-                <div class="flex justify-between mb-2">
-                  <span class="font-medium">ITAS/ITAP</span>
-                  <span class="font-bold">5,310</span>
-                </div>
-                <div class="h-2 bg-white/30 rounded-full overflow-hidden">
-                  <div class="h-full bg-warning rounded-full" style="width: 65%"></div>
-                </div>
-              </div>
-
-              <div>
-                <div class="flex justify-between mb-2">
-                  <span class="font-medium">Kepuasan Pengguna</span>
-                  <span class="font-bold">94%</span>
-                </div>
-                <div class="h-2 bg-white/30 rounded-full overflow-hidden">
-                  <div class="h-full bg-purple-400 rounded-full" style="width: 94%"></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="mt-8 pt-6 border-t border-white/20">
-              <p class="text-sm opacity-90">Data real-time bulan ini. Diperbarui setiap hari.</p>
+      <div class="fade-in delay-2">
+        <div class="relative max-w-md mx-auto lg:mx-0">
+          <div class="bg-gradient-subtle rounded-3xl p-6 shadow-strong">
+            <div class="grid grid-cols-3 gap-2 sm:gap-4">
+              <div class="col-span-3 bg-white/20 rounded-2xl p-4 flex justify-center"><i data-lucide="globe" class="w-12 h-12 sm:w-16 sm:h-16 text-white"></i></div>
+              <div class="bg-white/10 rounded-xl p-3 flex flex-col items-center"><i data-lucide="check-circle" class="w-6 h-6 sm:w-8 sm:h-8 text-white mb-1"></i><span class="text-xs text-white">Verifikasi</span></div>
+              <div class="bg-white/10 rounded-xl p-3 flex flex-col items-center"><i data-lucide="file-check" class="w-6 h-6 sm:w-8 sm:h-8 text-white mb-1"></i><span class="text-xs text-white">Dokumen</span></div>
+              <div class="bg-white/10 rounded-xl p-3 flex flex-col items-center"><i data-lucide="shield-check" class="w-6 h-6 sm:w-8 sm:h-8 text-white mb-1"></i><span class="text-xs text-white">Keamanan</span></div>
             </div>
           </div>
-
-          <!-- Quick Links -->
-          <div class="mt-6 bg-white rounded-2xl p-6 shadow-soft">
-            <h4 class="font-bold mb-4 text-gray-800">Tautan Cepat</h4>
-            <div class="space-y-3">
-              <a href="#" class="flex items-center gap-3 text-gray-600 hover:text-primary p-2 rounded-lg hover:bg-gray-50 transition-colors">
-                <i data-feather="download" class="w-4 h-4"></i>
-                <span>Formulir PDF</span>
-              </a>
-              <a href="#" class="flex items-center gap-3 text-gray-600 hover:text-primary p-2 rounded-lg hover:bg-gray-50 transition-colors">
-                <i data-feather="calendar" class="w-4 h-4"></i>
-                <span>Jadwal Antrian</span>
-              </a>
-              <a href="#" class="flex items-center gap-3 text-gray-600 hover:text-primary p-2 rounded-lg hover:bg-gray-50 transition-colors">
-                <i data-feather="dollar-sign" class="w-4 h-4"></i>
-                <span>Biaya Layanan</span>
-              </a>
-              <a href="#" class="flex items-center gap-3 text-gray-600 hover:text-primary p-2 rounded-lg hover:bg-gray-50 transition-colors">
-                <i data-feather="file-text" class="w-4 h-4"></i>
-                <span>Regulasi Terbaru</span>
-              </a>
-            </div>
-          </div>
+          <div class="hidden md:block absolute -top-5 -right-5 bg-white rounded-2xl p-4 shadow-strong"><span class="text-xl font-bold text-primary">48 Jam</span><p class="text-xs">rata-rata proses</p></div>
         </div>
       </div>
     </div>
@@ -585,138 +319,57 @@
 
 <!-- FOOTER -->
 <footer class="bg-darkblue text-white">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
       <div>
-        <div class="flex items-center gap-3 mb-4">
-          <div class="w-10 h-10 bg-gradient-to-br from-accent to-secondary flex items-center justify-center rounded-xl font-bold">
-            <i data-feather="globe" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <span class="font-bold text-lg">ImmiGo</span>
-            <p class="text-xs text-gray-300">Portal Layanan Imigrasi Digital</p>
-          </div>
-        </div>
-        <p class="text-gray-300 text-sm mb-6">
-          Portal resmi layanan imigrasi digital Republik Indonesia yang aman, transparan, dan mudah diakses.
-        </p>
-        <div class="flex gap-3">
-          <a href="#" class="bg-white/10 p-2 rounded-lg hover:bg-white/20 transition-colors">
-            <i data-feather="twitter" class="w-4 h-4"></i>
-          </a>
-          <a href="#" class="bg-white/10 p-2 rounded-lg hover:bg-white/20 transition-colors">
-            <i data-feather="facebook" class="w-4 h-4"></i>
-          </a>
-          <a href="#" class="bg-white/10 p-2 rounded-lg hover:bg-white/20 transition-colors">
-            <i data-feather="instagram" class="w-4 h-4"></i>
-          </a>
-          <a href="#" class="bg-white/10 p-2 rounded-lg hover:bg-white/20 transition-colors">
-            <i data-feather="youtube" class="w-4 h-4"></i>
-          </a>
+        <div class="flex items-center gap-2 mb-4"><div class="w-8 h-8 bg-gradient-to-br from-accent to-secondary rounded-lg flex items-center justify-center"><i data-lucide="globe" class="w-4 h-4"></i></div><span class="font-bold">ImmiGo</span></div>
+        <p class="text-gray-300 text-xs sm:text-sm mb-4">Portal resmi layanan imigrasi digital RI.</p>
+        <div class="flex gap-2">
+          <a href="#" class="bg-white/10 p-2 rounded-lg hover:bg-white/20"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+          <a href="#" class="bg-white/10 p-2 rounded-lg hover:bg-white/20"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+          <a href="#" class="bg-white/10 p-2 rounded-lg hover:bg-white/20"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+          <a href="#" class="bg-white/10 p-2 rounded-lg hover:bg-white/20"><i data-lucide="youtube" class="w-4 h-4"></i></a>
         </div>
       </div>
-
-      <div>
-        <h4 class="font-bold mb-4 text-lg">Layanan</h4>
-        <ul class="space-y-3 text-gray-300">
-          <li><a href="#" class="hover:text-white transition-colors">Paspor Baru & Perpanjangan</a></li>
-          <li><a href="#" class="hover:text-white transition-colors">Visa Kunjungan</a></li>
-          <li><a href="#" class="hover:text-white transition-colors">Izin Tinggal (ITAS/ITAP)</a></li>
-          <li><a href="#" class="hover:text-white transition-colors">Cek Status Permohonan</a></li>
-          <li><a href="#" class="hover:text-white transition-colors">Layanan Darurat</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="font-bold mb-4 text-lg">Informasi</h4>
-        <ul class="space-y-3 text-gray-300">
-          <li><a href="#" class="hover:text-white transition-colors">Berita & Pengumuman</a></li>
-          <li><a href="#" class="hover:text-white transition-colors">Regulasi Keimigrasian</a></li>
-          <li><a href="#" class="hover:text-white transition-colors">Panduan Penggunaan</a></li>
-          <li><a href="#" class="hover:text-white transition-colors">FAQ (Tanya Jawab)</a></li>
-          <li><a href="#" class="hover:text-white transition-colors">Kebijakan Privasi</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="font-bold mb-4 text-lg">Kontak Resmi</h4>
-        <ul class="space-y-3 text-gray-300">
-          <li class="flex items-center gap-2">
-            <i data-feather="globe" class="w-4 h-4"></i>
-            <span>www.imigrasi.go.id</span>
-          </li>
-          <li class="flex items-center gap-2">
-            <i data-feather="mail" class="w-4 h-4"></i>
-            <span>info@imigrasi.go.id</span>
-          </li>
-          <li class="flex items-center gap-2">
-            <i data-feather="phone" class="w-4 h-4"></i>
-            <span>1500-123 (Hotline)</span>
-          </li>
-          <li class="flex items-center gap-2">
-            <i data-feather="map-pin" class="w-4 h-4"></i>
-            <span>Ditjen Imigrasi RI, Jakarta</span>
-          </li>
-        </ul>
-        
-        <div class="mt-6 bg-primary/50 rounded-xl p-4">
-          <p class="text-sm font-medium mb-2">Butuh Bantuan?</p>
-          <p class="text-xs text-gray-300 mb-3">Tim dukungan kami siap membantu 24/7 melalui live chat.</p>
-          <button class="bg-accent text-white text-sm px-4 py-2 rounded-lg hover:bg-secondary transition-colors w-full">
-            Buka Live Chat
-          </button>
-        </div>
-      </div>
+      <div><h4 class="font-bold mb-3 text-base">Layanan</h4><ul class="space-y-2 text-gray-300 text-sm"><li><a href="#">Paspor</a></li><li><a href="#">Visa</a></li><li><a href="#">ITAS/ITAP</a></li><li><a href="#">Cek Status</a></li><li><a href="#">Darurat</a></li></ul></div>
+      <div><h4 class="font-bold mb-3 text-base">Informasi</h4><ul class="space-y-2 text-gray-300 text-sm"><li><a href="#">Berita</a></li><li><a href="#">Regulasi</a></li><li><a href="#">Panduan</a></li><li><a href="#">FAQ</a></li><li><a href="#">Privasi</a></li></ul></div>
+      <div><h4 class="font-bold mb-3 text-base">Kontak</h4><ul class="space-y-2 text-gray-300 text-sm"><li class="flex gap-2"><i data-lucide="globe" class="w-4 h-4 shrink-0"></i>www.imigrasi.go.id</li><li class="flex gap-2"><i data-lucide="mail" class="w-4 h-4"></i>info@imigrasi.go.id</li><li class="flex gap-2"><i data-lucide="phone" class="w-4 h-4"></i>1500-123</li></ul></div>
     </div>
-
-    <div class="border-t border-white/10 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
-      <p>© 2026 Direktorat Jenderal Imigrasi Republik Indonesia. Hak Cipta Dilindungi.</p>
-      <div class="flex gap-6 mt-4 md:mt-0">
-        <a href="#" class="hover:text-white transition-colors">Syarat & Ketentuan</a>
-        <a href="#" class="hover:text-white transition-colors">Kebijakan Privasi</a>
-        <a href="#" class="hover:text-white transition-colors">Peta Situs</a>
-      </div>
+    <div class="border-t border-white/10 mt-8 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-400">
+      <p>© 2024 Ditjen Imigrasi RI</p>
+      <div class="flex gap-4 mt-2 sm:mt-0"><a href="#">Syarat</a><a href="#">Kebijakan Privasi</a></div>
     </div>
   </div>
 </footer>
 
 <script>
-  // Initialize Feather icons
-  feather.replace();
-  
-  // Mobile menu toggle
-  document.getElementById('mobile-menu-button').addEventListener('click', function() {
-    const menu = document.getElementById('mobile-menu');
+  // re-init lucide after DOM updates
+  lucide.createIcons();
+
+  // mobile menu toggle
+  const menuBtn = document.getElementById('mobile-menu-button');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuBtn.addEventListener('click', function() {
     const icon = this.querySelector('i');
-    
-    menu.classList.toggle('open');
-    
-    if (menu.classList.contains('open')) {
-      feather.icons['x'].replace(icon);
+    mobileMenu.classList.toggle('open');
+    if (mobileMenu.classList.contains('open')) {
+      icon.setAttribute('data-lucide', 'x');
     } else {
-      feather.icons['menu'].replace(icon);
+      icon.setAttribute('data-lucide', 'menu');
     }
+    lucide.createIcons();
   });
-  
-  // Simple scroll animation trigger
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-  };
 
+  // form button demo
+  document.getElementById('fillFormBtn')?.addEventListener('click', function() {
+    alert('Formulir All Indonesia akan dibuka. (Demo interaktif)');
+  });
+
+  // intersection observer for scroll animations
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('fade-up');
-      }
-    });
-  }, observerOptions);
-
-  // Observe elements that should animate on scroll
-  document.querySelectorAll('.service-card, .stat-card').forEach((el) => {
-    observer.observe(el);
-  });
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('fade-up'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.service-card, .stat-card, .fade-up').forEach(el => observer.observe(el));
 </script>
-
 </body>
 </html>
